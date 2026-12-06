@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>메뉴 | 결 메밀소바</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/pretendardvariable.css">
+    <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
+    <link rel="stylesheet" href="soba.css">
+</head>
+
+<body>
+    <div id="wrap">
+        <header class="site-header">
+            <div class="inner">
+                <a class="logo" href="index.html">
+                    <img src="images/logo.svg" alt="결 메밀소바 홈">
+                </a>
+                <nav class="gnb" aria-label="주 메뉴">
+                    <ul>
+                        <li><a href="index.html#story">브랜드</a></li>
+                        <li><a href="menu.html" aria-current="page">메뉴</a></li>
+                        <li><a href="visit.html">방문 안내</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <main>
+            <section class="sub-intro">
+                <div class="inner">
+                    <h1>취향에 맞는 한 그릇</h1>
+                    <p>메밀의 담백함을 다양한 방식으로 즐길 수 있도록,<br>결만의 소바를 준비했습니다.</p>
+                </div>
+            </section>
+
+            <section class="inner catalog" aria-label="소바 메뉴">
+                <fieldset class="menu-filter">
+                    <legend class="sr-only">소바 종류 선택</legend>
+                    <input class="sr-only" type="radio" name="soba" id="all" checked>
+                    <input class="sr-only" type="radio" name="soba" id="cold">
+                    <input class="sr-only" type="radio" name="soba" id="warm">
+
+                    <div class="filter-tabs">
+                        <label for="all">전체</label>
+                        <label for="cold">차가운 소바</label>
+                        <label for="warm">따뜻한 소바</label>
+                    </div>
+
+                    <div class="menu-grid">
+                        <article class="menu-card cold">
+                            <img src="images/cold.jpg" alt="대나무 발에 담긴 냉소바">
+                            <h3>냉소바</h3>
+                            <p>차갑게 헹군 메밀면과 깔끔한 쯔유.</p>
+                        </article>
+                        <article class="menu-card cold">
+                            <img src="images/oil.jpg" alt="김과 참깨를 올린 들기름 소바">
+                            <h3>들기름 소바</h3>
+                            <p>들기름과 김이 메밀의 고소함을 더합니다.</p>
+                        </article>
+                        <article class="menu-card cold">
+                            <img src="images/spicy.jpg" alt="채소를 올린 비빔소바">
+                            <h3>비빔소바</h3>
+                            <p>매콤새콤한 양념에 아삭한 채소를 곁들였어요.</p>
+                        </article>
+                        <article class="menu-card warm">
+                            <img src="images/hot.jpg" alt="대파를 올린 온소바">
+                            <h3>온소바</h3>
+                            <p>따뜻하고 담백한 국물에 메밀면을 담았습니다.</p>
+                        </article>
+                        <article class="menu-card warm">
+                            <img src="images/tofu.jpg" alt="유부를 올린 따뜻한 소바">
+                            <h3>유부 소바</h3>
+                            <p>국물이 배어든 유부의 은은한 단맛.</p>
+                        </article>
+                        <article class="menu-card warm">
+                            <img src="images/shrimp.jpg" alt="새우튀김 두 마리를 올린 소바">
+                            <h3>새우튀김 소바</h3>
+                            <p>바삭한 새우튀김을 따뜻한 국물에 곁들였어요.</p>
+                        </article>
+                    </div>
+                </fieldset>
+            </section>
+
+            <section class="inner soba-guide">
+                <h2>소바를 즐기는 방법</h2><p class="guide-intro">결의 소바를 더욱 맛있게 즐기는 작은 제안입니다.</p>
+                <ol>
+                    <li>
+                        <span class="soba-icon icon-noodles" aria-hidden="true"></span>
+                        <h3>1. 먼저 향을 느껴보세요</h3>
+                        <p>첫 젓가락은 면만 집어 메밀의 향을 즐겨보세요.</p>
+                    </li>
+                    <li>
+                        <span class="soba-icon icon-dip" aria-hidden="true"></span>
+                        <h3>2. 쯔유에 찍어 드세요</h3>
+                        <p>면 끝을 쯔유에 살짝 담가 맛보세요.</p>
+                    </li>
+                    <li>
+                        <span class="soba-icon icon-broth" aria-hidden="true"></span>
+                        <h3>3. 마지막까지 즐겨보세요</h3>
+                        <p>파와 고추냉이를 조금씩 더해 입맛에 맞춰보세요.</p>
+                    </li>
+                </ol>
+            </section>
+
+</main>
+        <footer class="site-footer">
+            <div class="inner footer-grid">
+                <div>
+                    <a class="footer-logo" href="index.html" aria-label="결 메밀소바 홈">
+                        <img src="images/logo.svg" alt="결" width="112" height="104" loading="lazy">
+                    </a>
+                    <p class="footer-signature">결 · 메밀소바</p>
+                </div>
+                <section class="footer-column" aria-label="매장 안내">
+                    <h2>VISIT GYEOL</h2>
+                    <p>메밀길과 나무골목이 만나는 모퉁이<br>나무의 온기와 메밀의 향이 머무는 곳.</p>
+                    <p>화–일 11:30–20:30<br>쉬는 시간 15:00–17:00<br>매주 월요일 휴무</p>
+                    <a class="footer-text-link" href="visit.html">매장 안내 <span aria-hidden="true">↗</span></a>
+                </section>
+                <section class="footer-column" aria-label="브랜드 이야기">
+                    <h2>OUR CRAFT</h2>
+                    <p>좋은 메밀, 정직한 손길.<br>재료 본연의 맛을 따라<br>매일 한 그릇의 진심을 준비합니다.</p>
+                    <a class="footer-text-link" href="index.html#story">결의 이야기 <span aria-hidden="true">↗</span></a>
+                    <a class="footer-text-link" href="menu.html">메뉴 살펴보기 <span aria-hidden="true">↗</span></a>
+                </section>
+                <section class="footer-column" aria-label="소셜 미디어">
+                    <h2>A MOMENT OF GYEOL</h2>
+                    <p>천천히 맛보고, 오래 기억하는 한 끼.<br>당신의 일상에 결을 더해보세요.</p>
+                    <a class="footer-text-link" href="menu.html">나의 한 그릇 만나기 <span aria-hidden="true">↗</span></a>
+                    <h3>FOLLOW US</h3>
+                    <ul class="footer-socials">
+                        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram 메인 화면 (새 탭)"><img src="images/social-instagram.svg" width="22" height="22" alt=""></a></li>
+                        <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube 메인 화면 (새 탭)"><img src="images/social-youtube.svg" width="22" height="22" alt=""></a></li>
+                        <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook 메인 화면 (새 탭)"><img src="images/social-facebook.svg" width="22" height="22" alt=""></a></li>
+                        <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X 메인 화면 (새 탭)"><img src="images/social-x.svg" width="22" height="22" alt=""></a></li>
+                    </ul>
+                </section>
+            </div>
+            <div class="inner footer-bottom"><small>© GYEOL. All rights reserved.</small><span>메밀의 본질에, 정성을 더하다.</span></div>
+        </footer>
+    </div>
+</body>
+
+</html>
