@@ -292,7 +292,7 @@ a:focus-visible {
 .visit-banner {
     padding-block: 28px;
     color: #fffaf1;
-    background: linear-gradient(90deg, rgb(20 17 14 / 86%), rgb(20 17 14 / 48%)), url("images/visit-interior-v2.png") center 65% / cover;
+    background: linear-gradient(90deg, rgb(20 17 14 / 86%), rgb(20 17 14 / 48%)), url("images/visit-interior-v2..jpg") center 65% / cover;
 }
 
 .visit-banner .inner {
@@ -1564,5 +1564,218 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     .journey-chapters {
         scroll-behavior: auto;
+    }
+}
+
+/* 한 그릇의 여정: 내부 스크롤 대신 문서의 각 장면에 스냅 */
+.home-page {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: 0;
+}
+
+.home-page main > section,
+.home-page .site-footer {
+    scroll-snap-align: start;
+    scroll-margin-top: 88px;
+}
+
+.grain-journey {
+    padding-bottom: 0;
+}
+
+.journey-panel {
+    min-height: calc(100svh - 88px);
+    display: flex;
+    align-items: center;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    scroll-margin-top: 88px;
+}
+
+.journey-panel .journey-layout {
+    min-height: 0;
+    align-items: center;
+    timeline-scope: none;
+}
+
+.journey-panel .journey-stage {
+    position: relative;
+    top: auto;
+    height: min(640px, calc(100svh - 160px));
+}
+
+.journey-panel .journey-art,
+.journey-panel .journey-art:first-child {
+    opacity: 1;
+    visibility: visible;
+    animation: none;
+}
+
+.journey-panel .journey-chapter {
+    min-height: 0;
+    padding: 32px 0;
+    scroll-snap-align: none;
+}
+
+@media (max-width: 680px) {
+    .home-page main > section,
+    .home-page .site-footer {
+        scroll-margin-top: 72px;
+    }
+
+    .journey-panel {
+        min-height: calc(100svh - 72px);
+        padding-block: 28px;
+        scroll-margin-top: 72px;
+    }
+
+    .journey-panel .journey-layout {
+        gap: 20px;
+    }
+
+    .journey-panel .journey-stage {
+        height: min(30svh, 250px);
+    }
+
+    .journey-panel .journey-chapter {
+        padding: 0 4px;
+    }
+}
+
+/* 페이지 스크롤에 따라 글만 이동하고, 이미지 영역은 고정됩니다. */
+.home-page .grain-journey {
+    padding-bottom: 0;
+}
+
+.home-page .journey-layout {
+    align-items: stretch;
+    timeline-scope: --journey-two, --journey-three;
+}
+
+.home-page .journey-stage {
+    position: sticky;
+    top: calc(50svh + 44px - min(640px, 100svh - 160px) / 2);
+    height: min(640px, calc(100svh - 160px));
+    align-self: start;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.home-page .journey-chapters {
+    height: auto;
+    overflow: visible;
+    padding: 0;
+    scroll-snap-type: none;
+    scroll-timeline-name: none;
+}
+
+.home-page .journey-chapter {
+    min-height: calc(100svh - 88px);
+    padding-block: 40px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    scroll-margin-top: 88px;
+}
+
+.home-page .journey-chapter[data-chapter="1"] {
+    view-timeline-name: --journey-two;
+    view-timeline-axis: block;
+}
+
+.home-page .journey-chapter[data-chapter="2"] {
+    view-timeline-name: --journey-three;
+    view-timeline-axis: block;
+}
+
+.home-page .journey-art {
+    visibility: visible;
+    animation: none;
+    opacity: 0;
+}
+
+.home-page .journey-art:first-child {
+    opacity: 1;
+}
+
+.home-page .journey-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0;
+    mix-blend-mode: normal;
+}
+
+.home-page .craft-art,
+.home-page .bowl-art {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    color: var(--ink);
+}
+
+.home-page .art-caption {
+    bottom: 0;
+    background: transparent;
+}
+
+@supports (animation-timeline: view()) {
+    .home-page .journey-art:first-child {
+        animation: journey-fade-out linear both;
+        animation-timeline: --journey-two;
+        animation-range: entry 0% entry 100%;
+    }
+
+    .home-page .journey-art:nth-child(2) {
+        animation: journey-fade-in-out linear both;
+        animation-timeline: --journey-two;
+        animation-range: entry 0% exit 100%;
+    }
+
+    .home-page .journey-art:nth-child(3) {
+        animation: journey-fade-in linear both;
+        animation-timeline: --journey-three;
+        animation-range: entry 0% entry 100%;
+    }
+}
+
+@keyframes journey-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes journey-fade-in-out {
+    0% { opacity: 0; }
+    25%, 65% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@keyframes journey-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 680px) {
+    .home-page .journey-layout {
+        gap: 0;
+    }
+
+    .home-page .journey-stage {
+        position: sticky;
+        top: 84px;
+        height: 30svh;
+        min-height: 180px;
+    }
+
+    .home-page .journey-chapter {
+        min-height: calc(70svh - 72px);
+        scroll-margin-top: calc(72px + 30svh);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-page .journey-art {
+        animation: none;
     }
 }
