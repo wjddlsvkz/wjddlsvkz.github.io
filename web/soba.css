@@ -1948,6 +1948,37 @@ button:focus-visible {
     color: var(--ink);
 }
 
+.home-page .taste-play,
+.home-page .taste-play ~ section,
+.home-page .site-footer {
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+}
+
+.home-page {
+    scroll-snap-type: y proximity;
+}
+
+@media (min-width: 681px) {
+    .home-page {
+        scroll-snap-type: none;
+    }
+
+    .home-page .hero,
+    .home-page .story {
+        scroll-snap-align: none;
+    }
+
+    .home-page .taste-play {
+        scroll-snap-align: start;
+    }
+
+    .home-page.snap-animating {
+        scroll-snap-type: none;
+        scroll-behavior: auto;
+    }
+}
+
 .home-page .hero .inner {
     padding-top: 142px;
 }
