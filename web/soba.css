@@ -11,6 +11,11 @@
     --line: #d3c9bb;
     --font-heading: "MaruBuri", serif;
     --font-heading-semibold: "MaruBuriSemiBold", "MaruBuri", serif;
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 48px;
 }
 
 * {
@@ -25,7 +30,8 @@ body {
     background-size: 320px 320px;
     color: var(--ink);
     font-family: "Pretendard Variable", Pretendard, sans-serif;
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 1.6;
     word-break: keep-all;
 }
 
@@ -65,7 +71,7 @@ h1 {
 
 h2 {
     font-family: var(--font-heading-semibold);
-    font-size: clamp(26px, 3vw, 40px);
+    font-size: clamp(28px, 3vw, 40px);
     font-weight: 400;
 }
 
@@ -226,7 +232,7 @@ a:focus-visible {
 .story-body {
     margin-top: 24px;
     color: var(--muted);
-    font-size: 15px;
+    font-size: 17px;
     line-height: 1.9;
     letter-spacing: -0.015em;
     word-break: keep-all;
@@ -1961,7 +1967,8 @@ button:focus-visible {
 
 @media (min-width: 681px) {
     .home-page {
-        scroll-snap-type: none;
+        scroll-snap-type: y proximity;
+        scroll-behavior: auto;
     }
 
     .home-page .hero,
@@ -1973,9 +1980,8 @@ button:focus-visible {
         scroll-snap-align: start;
     }
 
-    .home-page.snap-animating {
-        scroll-snap-type: none;
-        scroll-behavior: auto;
+    .home-page .journey-chapter {
+        scroll-snap-stop: normal;
     }
 }
 
@@ -2000,5 +2006,109 @@ button:focus-visible {
 
     .visit-page .visit-hero .inner {
         padding-top: 117px;
+    }
+}
+
+/* Shared type and spacing roles inspired by Material Design 3. */
+.gnb a,
+.hero p,
+.sub-intro p,
+.journey-heading > p:last-child,
+.journey-chapter p,
+.taste-play h2 + p,
+.menu-card p,
+.visit-banner p,
+.visit-hero p,
+.shop-details {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.chapter-label,
+.chapter-number,
+.taste-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.section-heading h2,
+.visit-banner h2,
+.visit-copy h2 {
+    font-size: clamp(26px, 2.5vw, 32px);
+}
+
+.menu-card h3,
+.shop-map figcaption strong {
+    font-size: 22px;
+    line-height: 1.4;
+}
+
+.btn,
+.taste-buttons label,
+.filter-tabs label {
+    min-height: 48px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn,
+.taste-buttons label {
+    padding-inline: var(--space-3);
+}
+
+.story,
+.visit-layout {
+    padding-block: var(--space-5);
+}
+
+.featured-menu {
+    padding-bottom: var(--space-5);
+}
+
+.section-heading {
+    align-items: center;
+    padding-block: var(--space-2) var(--space-3);
+}
+
+.menu-grid {
+    gap: var(--space-4) var(--space-3);
+}
+
+.menu-card h3 {
+    margin-top: var(--space-2);
+    margin-bottom: var(--space-1);
+}
+
+.footer-column h2,
+.footer-column h3,
+.footer-column p,
+.footer-text-link {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.footer-text-link {
+    padding-block: 4px;
+}
+
+@media (max-width: 680px) {
+    .gnb a {
+        font-size: 13px;
+    }
+
+    .story,
+    .visit-layout {
+        padding-block: var(--space-4);
+    }
+
+    .menu-grid {
+        gap: var(--space-3) var(--space-2);
+    }
+
+    .journey-chapter p,
+    .menu-card p,
+    .visit-banner p {
+        font-size: 15px;
     }
 }
