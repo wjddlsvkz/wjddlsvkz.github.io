@@ -1933,6 +1933,21 @@ button:focus-visible {
     background: linear-gradient(to bottom, rgb(15 13 11 / 72%), rgb(15 13 11 / 36%) 65%, transparent);
 }
 
+.home-page .hero .btn {
+    margin-top: 12px;
+    padding: 13px 25px;
+    border-radius: 999px;
+    background: #c56949;
+    border-color: #c56949;
+    box-shadow: 0 8px 24px rgb(20 17 14 / 24%);
+}
+
+.home-page .hero .btn:hover {
+    background: #fffaf1;
+    border-color: #fffaf1;
+    color: var(--ink);
+}
+
 .home-page .hero .inner {
     padding-top: 142px;
 }
