@@ -1918,3 +1918,41 @@ button:focus-visible {
         padding: 20px 4px 48px;
     }
 }
+
+/* Let the hero image extend behind the navigation on the first and visit pages. */
+.home-page .site-header,
+.visit-page .site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: transparent;
+}
+
+.home-page .site-header {
+    background: linear-gradient(to bottom, rgb(15 13 11 / 72%), rgb(15 13 11 / 36%) 65%, transparent);
+}
+
+.home-page .hero .inner {
+    padding-top: 142px;
+}
+
+@media (min-width: 681px) {
+    .home-page .journey-layout {
+        padding-bottom: calc(50svh + 44px - min(640px, 100svh - 160px) / 2);
+    }
+}
+
+.visit-page .visit-hero .inner {
+    padding-top: clamp(143px, calc(88px + 7vw), 188px);
+}
+
+@media (max-width: 680px) {
+    .home-page .hero .inner {
+        padding-top: 126px;
+    }
+
+    .visit-page .visit-hero .inner {
+        padding-top: 117px;
+    }
+}
