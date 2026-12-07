@@ -1779,3 +1779,142 @@ button:focus-visible {
         animation: none;
     }
 }
+
+/* Tablet and phone layouts: keep these after the journey's desktop overrides. */
+@media (max-width: 1024px) {
+    .story .inner,
+    .taste-layout {
+        gap: 32px;
+    }
+
+    .journey-layout {
+        gap: 32px;
+    }
+
+    .footer-grid {
+        gap: 32px;
+    }
+}
+
+@media (min-width: 681px) and (max-width: 900px) {
+    .story .inner {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .visit-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .visit-copy {
+        padding-right: 0;
+        border-right: 0;
+    }
+
+    .taste-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .taste-result {
+        padding-inline: 20px;
+    }
+}
+
+@media (max-width: 680px) {
+    .home-page {
+        scroll-snap-type: y proximity;
+    }
+
+    .home-page .journey-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .home-page .journey-stage {
+        position: relative;
+        top: auto;
+        height: clamp(180px, 30svh, 250px);
+        min-height: 0;
+    }
+
+    .home-page .journey-chapters {
+        min-width: 0;
+    }
+
+    .home-page .journey-chapter {
+        min-height: max(360px, calc(70svh - 72px));
+        scroll-snap-align: none;
+        scroll-snap-stop: normal;
+        scroll-margin-top: 72px;
+    }
+
+    .taste-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .taste-result {
+        min-height: 0;
+        padding: 42px 20px;
+    }
+
+    .section-heading {
+        flex-wrap: wrap;
+    }
+
+    .shop-details {
+        grid-template-columns: minmax(80px, max-content) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 380px) {
+    .inner {
+        width: calc(100% - 32px);
+    }
+
+    .site-header .inner {
+        gap: 8px;
+    }
+
+    .gnb ul {
+        gap: 12px;
+    }
+
+    .gnb a {
+        font-size: 12px;
+    }
+
+    .menu-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* On phones, pair each journey image with its own chapter. */
+@media (max-width: 680px) {
+    .home-page .journey-stage,
+    .home-page .journey-chapters {
+        display: contents;
+    }
+
+    .home-page .journey-art {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: clamp(180px, 30svh, 250px);
+        opacity: 1;
+        visibility: visible;
+        animation: none !important;
+        overflow: hidden;
+    }
+
+    .home-page .journey-art:nth-child(1) { grid-row: 1; }
+    .home-page .journey-art:nth-child(2) { grid-row: 3; }
+    .home-page .journey-art:nth-child(3) { grid-row: 5; }
+
+    .home-page .journey-chapter:nth-child(1) { grid-row: 2; }
+    .home-page .journey-chapter:nth-child(2) { grid-row: 4; }
+    .home-page .journey-chapter:nth-child(3) { grid-row: 6; }
+
+    .home-page .journey-chapter {
+        min-height: 0;
+        padding: 20px 4px 48px;
+    }
+}
